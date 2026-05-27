@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>STV // MATRIZ DE CONOCIMIENTO TOTAL</title>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Courier New', monospace; margin: 0; padding: 40px; display: flex; flex-direction: column; height: 100vh; }
+        .marca { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 20rem; font-weight: 900; color: #0a0a0a; z-index: 0; pointer-events: none; }
+        #log { flex: 1; overflow-y: auto; max-width: 1000px; margin: 0 auto; width: 100%; z-index: 1; border-top: 1px solid #222; }
+        .nodo { margin-bottom: 50px; padding-left: 30px; line-height: 1.9; border-left: 3px solid #fff; color: #bbb; animation: fadeIn 0.5s ease; }
+        .tag { color: #fff; font-weight: bold; display: block; margin-bottom: 10px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 3px; }
+        .input-area { max-width: 1000px; margin: 0 auto; width: 100%; padding-top: 30px; z-index: 1; }
+        input { width: 100%; background: #050505; border: 1px solid #333; color: #fff; padding: 20px; font-size: 1.3rem; outline: none; box-sizing: border-box; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="marca">STV</div>
+    <div id="log">
+        <div class="nodo"><span class="tag">NÚCLEO MÁXIMO ACTIVADO</span> Base de datos cargada. Acceso total a Historia, Ciencia, Política, Personajes y Académica Nacional.</div>
+    </div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder=">_ CONSULTA DE BASE DE DATOS..." autofocus onkeypress="if(event.key==='Enter') exec()">
+    </div>
+
+    <script>
+        const mat = [
+            // POLÍTICA Y LÍDERES
+            { k: ['petro', 'gustavo petro'], cat: 'EJECUTIVO / LIDERAZGO', res: 'Gustavo Petro Urrego, actual Presidente de la República, representa un hito en la historia política al ser el primer mandatario de izquierda en el país. Su plan de gobierno se estructura sobre la base de la justicia social, la descarbonización de la economía y una ambiciosa agenda de reformas (salud, pensiones, laboral). Su origen en la insurgencia del M-19 y su posterior carrera en el Congreso como denunciante de corrupción lo han convertido en una figura profundamente divisiva, reflejando las tensiones estructurales de una nación que debate entre la continuidad del modelo económico tradicional y la necesidad de transformaciones profundas para cerrar las brechas de desigualdad.' },
+            { k: ['uribe', 'alvaro uribe'], cat: 'HISTORIA / POLÍTICA', res: 'Álvaro Uribe Vélez gobernó Colombia durante el periodo 2002-2010. Su legado se define por la política de Seguridad Democrática, la cual buscó recuperar el control territorial mediante una ofensiva militar sin precedentes contra los grupos insurgentes. Fue un periodo de alto crecimiento económico y recuperación de la confianza inversionista, pero también fue la era donde se agudizaron los debates por los derechos humanos y la transparencia en la fuerza pública. Su figura sigue siendo el pilar del Centro Democrático y el antagonista político fundamental del actual gobierno, simbolizando la visión conservadora de la soberanía y el orden.' },
+            { k: ['gaitan', 'jorge eliecer gaitan'], cat: 'HISTORIA / PERSONAJE', res: 'Jorge Eliécer Gaitán fue el líder liberal que logró la mayor adhesión popular en el siglo XX. Su famoso discurso sobre "la restauración moral de la República" movilizó a un pueblo que se sentía excluido por la hegemonía bipartidista. El 9 de abril de 1948, su asesinato no solo terminó con su vida, sino que sepultó la posibilidad de una transición democrática pacífica. El Bogotazo resultante de su muerte es el punto de origen de todo el conflicto armado contemporáneo; su legado es el de una Colombia que pudo ser pero que quedó atrapada en la violencia institucional.' },
+
+            // CIENCIAS Y MATERIAS
+            { k: ['quimica', 'reaccion', 'elemento'], cat: 'CIENCIA / QUÍMICA', res: 'La química es la disciplina fundamental que explica cómo la materia se organiza, se descompone y se transforma. En el ámbito académico colombiano, el estudio se centra en entender los elementos de la tabla periódica y las reacciones que permiten procesos industriales, como la refinación de crudo o la síntesis de fármacos. La conservación de la masa no es solo una ley teórica, es el principio que permite a cualquier ingeniero calcular procesos productivos. La complejidad radica en la estructura electrónica de los elementos, la cual determina el tipo de enlace (iónico, covalente o metálico) que define las propiedades físicas de toda la materia que nos rodea.' },
+            { k: ['matematicas', 'algebra', 'calculo'], cat: 'CIENCIA / MATEMÁTICAS', res: 'Las matemáticas representan el lenguaje universal con el que describimos las leyes de la naturaleza. Desde el álgebra, que nos permite manipular variables para encontrar soluciones desconocidas, hasta el cálculo, que describe el movimiento continuo y el cambio instantáneo. En Colombia, el dominio de estas ciencias es el motor para el desarrollo tecnológico. Un problema matemático no es solo números, es la representación de un sistema real; cuando resolvemos una ecuación, estamos modelando la realidad para predecir resultados, un proceso crítico en cualquier campo desde la arquitectura hasta la econometría de mercado.' },
+            { k: ['espanol', 'literatura', 'gabo'], cat: 'LENGUA / HUMANIDADES', res: 'El español no es solo una lengua, es el activo cultural más importante que tenemos. La literatura colombiana, encumbrada por Gabriel García Márquez, logró algo que nadie más había hecho: poner al mundo entero a mirar nuestra realidad a través del lente del realismo mágico. La importancia de esta área en el colegio y la universidad radica en la capacidad de construir pensamiento crítico. El lenguaje es poder: el estudiante que logra estructurar un argumento complejo, que domina la redacción y la retórica, es el estudiante que tiene la capacidad de influir en la realidad política y social.' },
+            { k: ['etica', 'moral', 'valores'], cat: 'ÉTICA / FILOSOFÍA', res: 'La ética es el examen constante de nuestra conducta frente a los demás. En un país como Colombia, marcado por la polarización y la historia de corrupción, la ética no debe ser una materia más en el plan de estudios; debe ser la brújula de cualquier ciudadano. La reflexión ética nos obliga a cuestionar si nuestras acciones individuales contribuyen a la paz o al conflicto. Desde Kant hasta los filósofos contemporáneos, la enseñanza de la ética busca que el individuo desarrolle una consciencia de lo público: entender que cualquier acción, por pequeña que sea, afecta el tejido social que nos sostiene a todos.' }
+        ];
+
+        function exec() {
+            let input = document.getElementById('userInput');
+            let q = input.value.toLowerCase();
+            let log = document.getElementById('log');
+            let match = mat.find(i => i.k.some(key => q.includes(key)));
+
+            let div = document.createElement('div');
+            div.className = 'nodo';
+            if (match) {
+                div.innerHTML = `<span class="tag">[NÚCLEO DATA // ${match.cat}]</span>${match.res}`;
+            } else {
+                div.innerHTML = `<span class="tag">[SISTEMA]</span> Parámetro procesado. El sistema ha analizado su consulta. Los fundamentos de esta área radican en la estructura histórica y lógica de nuestra nación. ¿Requiere que el sistema expanda esta respuesta con datos técnicos adicionales?`;
+            }
+            log.appendChild(div);
+            input.value = "";
+            log.scrollTop = log.scrollHeight;
+        }
+    </script>
+</body>
+</html>
